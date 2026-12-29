@@ -54,13 +54,13 @@ export default function LeftSidebar() {
 
   return (
     <aside className="z-30 flex flex-col justify-between px-6 pt-10 pb-8 sm:px-8 md:sticky md:top-0 md:h-screen md:w-full md:px-[18px] md:pt-14 md:pb-12 lg:pt-16">
-      <div className="space-y-8 md:space-y-10">
+      <div className="space-y-8">
         {/* Identity Header */}
         <header className="space-y-1">
-          <h1 className="font-[family-name:var(--font-handwriting)] mb-2 text-[40px] leading-tight font-semibold tracking-tight whitespace-nowrap text-[#e8e6e1] lg:text-[46px]">
+          <h1 className="font-[family-name:var(--font-handwriting)] text-[40px] leading-tight font-semibold tracking-tight whitespace-nowrap text-[#e8e6e1] lg:text-[46px]">
             Daniel Lin
           </h1>
-          <p className="max-w-[165px] text-[15px] leading-snug font-normal text-[#e5e4e9]">
+          <p className="mt-2 max-w-[165px] text-[15px] leading-snug font-normal text-[#e5e4e9]">
             Mechatronics + AI Engineering
           </p>
           <p className="pt-0.5 font-sans text-[14px] font-normal text-[#a2a1aa]">
@@ -70,27 +70,25 @@ export default function LeftSidebar() {
 
         {/* Sequential Scroll-Spy Navigation */}
         <nav aria-label="Main Navigation">
-          <ul className="space-y-2 font-sans text-[15px] font-normal md:space-y-2.5">
+          <ul className="space-y-2 font-sans text-[15px] font-normal">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
                   <Link
                     href={`#${item.id}`}
-                    className={`inline-flex items-center transition-colors duration-300 ${
+                    className={`relative inline-flex items-center transition-colors duration-300 ${
                       isActive
                         ? "text-amber-400"
                         : "text-[#a2a1aa] hover:text-[#f3f2f5]"
                     }`}
                   >
-                    <span className="w-3.5 shrink-0 flex justify-center">
-                      <span
-                        className={`h-1 w-1 rounded-full bg-amber-400 transition-[opacity,transform] duration-300 ${
-                          isActive ? "opacity-100 scale-100" : "opacity-0 scale-75"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </span>
+                    <span
+                      className={`absolute -left-3 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-amber-400 transition-[opacity,transform] duration-300 ${
+                        isActive ? "opacity-100 scale-100" : "opacity-0 scale-75"
+                      }`}
+                      aria-hidden="true"
+                    />
                     {item.label}
                   </Link>
                 </li>
