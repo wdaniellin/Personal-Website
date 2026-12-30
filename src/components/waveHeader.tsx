@@ -4,10 +4,10 @@ export default function WaveHeader() {
       className="pointer-events-none absolute top-0 left-1/2 z-0 h-[230px] w-screen -translate-x-1/2 overflow-hidden leading-none md:h-[265px] lg:h-[290px]"
       aria-hidden="true"
     >
-      <div className="absolute -top-28 left-[36%] z-0 h-[260px] w-[640px] rounded-full bg-[#d6c09f]/10 blur-[95px]" />
+      <div className="absolute -top-28 left-[36%] z-0 h-[260px] w-[640px] rounded-full bg-accent/10 blur-[95px]" />
 
       <svg
-        className="relative z-10 block h-[230px] w-full md:h-[265px] lg:h-[290px]"
+        className="relative -translate-y-6 z-10 block h-[230px] w-full md:h-[265px] lg:h-[290px]"
         viewBox="0 0 1440 290"
         fill="none"
         preserveAspectRatio="none"
@@ -22,12 +22,12 @@ export default function WaveHeader() {
             y2="290"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0" stopColor="#1b1b20" />
-            <stop offset="1" stopColor="#171719" />
+            <stop offset="0" stopColor="var(--color-surface)" />
+            <stop offset="1" stopColor="var(--color-bg)" />
           </linearGradient>
         </defs>
         <path
-          fill="#242429"
+          fill="var(--color-surface)"
           d="M0,185 C220,225 430,90 700,132 C950,172 1160,82 1440,124 L1440,290 L0,290 Z"
         />
         <path

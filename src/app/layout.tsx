@@ -16,8 +16,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Daniel Lin | Mechatronics + AI Engineering",
-  description: "Personal portfolio of Daniel Lin",
+  title: "Daniel Lin — Mechatronics + AI Engineering",
+  description:
+    "Personal portfolio of Daniel Lin, a Mechatronics and AI Engineering student.",
 };
 
 export default function RootLayout({
@@ -28,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${handwriting.variable} ${plusJakartaSans.variable}`}>
       <body
-        className="relative min-h-screen overflow-x-hidden bg-[#171719] font-sans leading-relaxed text-[#aaa9b2] antialiased selection:bg-amber-400/20 selection:text-amber-300"
+        className="relative min-h-screen overflow-x-hidden bg-bg font-sans leading-relaxed text-muted antialiased selection:bg-accent/20 selection:text-ink"
       >
         <div className="relative mx-auto min-h-screen w-full max-w-[1100px] md:grid md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)_240px]">
           <LeftSidebar />

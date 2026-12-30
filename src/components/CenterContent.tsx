@@ -1,112 +1,126 @@
-export default function CenterContent() {
+import type { ReactNode } from "react";
+
+type CenterContentProps = {
+  experienceItems: ReactNode;
+  projectItems: ReactNode;
+};
+
+function SketchDivider() {
   return (
-    <main className="relative z-10 px-6 pt-12 pb-44 sm:px-8 md:px-4 md:pt-[220px] md:pb-56">
-      <div className="space-y-20 md:space-y-24">
+    <svg
+      className="pointer-events-none absolute inset-x-0 top-0 h-2 w-full overflow-visible transition-transform duration-300 group-hover:translate-y-px"
+      viewBox="0 0 600 8"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1 4C45 2.2 79 5.8 124 3.7S205 2.5 249 4.8 326 5.7 371 3.4 455 2.3 499 4.6 564 5.5 599 3.2"
+        fill="none"
+        stroke="var(--color-ink)"
+        strokeOpacity="0.1"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export default function CenterContent({
+  experienceItems,
+  projectItems,
+}: CenterContentProps) {
+  return (
+    <main className="relative z-10 px-6 pt-12 pb-32 sm:px-8 md:px-4 md:pt-[220px] md:pb-40">
+      <div className="space-y-10 md:space-y-12">
         <section
           id="me"
-          className="scroll-mt-24 max-w-[600px] md:min-h-[58vh]"
+          className="scroll-mt-24 max-w-[600px]"
         >
           <div className="max-w-[600px] space-y-7">
-            <div className="space-y-2 text-[15px] leading-relaxed lg:text-[16px]">
-              <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-[#f2f5f3] lg:text-[32px]">
+            <div className="space-y-0 text-[15px] leading-relaxed lg:text-[16px]">
+              <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
                 About me
               </h2>
-              <p className="text-[#aaa9b2]">
-                I&apos;m a Mechatronics and AI Engineering student at Western
-                University, interested in the space where software meets the
-                physical world. I enjoy exploring robotics, intelligent systems,
-                and hands-on projects that turn ideas into practical tools.
+              <p className="text-muted">
+                Heya! I’m a student studying Mechatronics and AI Systems Engineering at Western University.
+        
+              </p>
+              <p className="text-muted">
+                This website is a work in progress, thanks for checking it out!
               </p>
             </div>
 
-            <article className="group border-t border-[#34343a]/70 pt-5 text-[15px] leading-relaxed lg:text-[16px]">
-              <div className="mb-2 flex items-baseline justify-between gap-4">
-                <h3 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-[#f2f5f3] lg:text-[32px]">
+            <article className="group relative pt-5 text-[15px] leading-relaxed lg:text-[16px]">
+              <SketchDivider />
+              <div className="mb-0 flex items-baseline justify-between gap-4">
+                <h3 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
                   Experience
                 </h3>
               </div>
-              <p className="text-[#aaa9b2]">
-                Helloo, the quick brown fox jumped<br />
-                over the lazy log. lorem ipsum blah blah blah blah blah blah blah limit li
-              </p>
-              <div className="space-y-0.5 pt-3 text-[#aaa9b2]">
-                <p>asd;sald&apos;sald</p>
-                <p>sa</p>
-              </div>
+              <div className="space-y-1">{experienceItems}</div>
             </article>
           </div>
         </section>
 
         <section
           id="projects"
-          className="scroll-mt-24 max-w-[600px] md:min-h-[58vh]"
+          className="scroll-mt-24 max-w-[600px]"
         >
           <div className="max-w-[600px] text-[15px] leading-relaxed lg:text-[16px]">
-            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-[#f2f5f3] lg:text-[32px]">
+            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
               Projects
             </h2>
-            <div className="mt-4">
-              {[1, 2].map((project) => (
-                <article
-                  key={project}
-                  className="group border-t border-[#34343a]/70 py-5"
-                >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-sans text-lg text-[#e8e6e1] transition-colors group-hover:text-amber-300">
-                      Project placeholder {project}
-                    </h3>
-                    <span className="text-[13px] uppercase tracking-wider text-[#a2a1aa]">
-                      PROJECT / {String(project).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[#aaa9b2]">Details and tech tags TBD.</p>
-                </article>
-              ))}
-            </div>
+            <div className="mt-1 space-y-1">{projectItems}</div>
           </div>
         </section>
 
+        {/*
         <section
           id="bookshelf"
-          className="scroll-mt-24 max-w-[600px] md:min-h-[58vh]"
+          className="scroll-mt-24 max-w-[600px]"
         >
           <div className="max-w-[600px] text-[15px] leading-relaxed lg:text-[16px]">
-            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-[#f2f5f3] lg:text-[32px]">
+            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
               Bookshelf
             </h2>
-            <article className="group mt-4 border-t border-[#34343a]/70 py-5">
+            <article className="group relative mt-1 py-5">
+              <SketchDivider />
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-sans text-lg text-[#e8e6e1] transition-colors group-hover:text-amber-300">
+                <h3 className="font-sans text-lg text-ink transition-colors group-hover:text-accent">
                   Reading list placeholder
                 </h3>
-                <span className="text-[13px] uppercase tracking-wider text-[#a2a1aa]">
+                <span className="text-[13px] uppercase tracking-wider text-muted">
                   READING / TBD
                 </span>
               </div>
             </article>
           </div>
         </section>
+        */}
 
+        {/*
         <section
           id="blog"
-          className="scroll-mt-24 max-w-[600px] md:min-h-[48vh]"
+          className="scroll-mt-24 max-w-[600px]"
         >
           <div className="max-w-[600px] text-[15px] leading-relaxed lg:text-[16px]">
-            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-[#f2f5f3] lg:text-[32px]">
+            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
               Blog
             </h2>
-            <article className="group mt-4 border-t border-[#34343a]/70 py-5">
+            <article className="group relative mt-1 py-5">
+              <SketchDivider />
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-sans text-lg text-[#e8e6e1] transition-colors group-hover:text-amber-300">
+                <h3 className="font-sans text-lg text-ink transition-colors group-hover:text-accent">
                   Blog post placeholder
                 </h3>
-                <span className="text-[13px] uppercase tracking-wider text-[#a2a1aa]">
+                <span className="text-[13px] uppercase tracking-wider text-muted">
                   NOTE / TBD
                 </span>
               </div>
             </article>
           </div>
         </section>
+        */}
       </div>
     </main>
   );

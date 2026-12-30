@@ -2,12 +2,18 @@
 
 @theme inline {
   --font-display: var(--font-handwriting);
+  --color-bg: #1e1b18;
+  --color-surface: #292420;
+  --color-ink: #efe9e1;
+  --color-muted: #9e958b;
+  --color-accent: #c97a57;
+  --color-highlight: #d9a566;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #171719;
-  color: #aaa9b2;
+  background-color: var(--color-bg);
+  color: var(--color-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

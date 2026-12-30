@@ -21,11 +21,11 @@ export default function SectionSketch({
           className="w-full h-auto opacity-95"
         />
 
-        {/* Optional twinkling amber sparkles */}
+        {/* Optional twinkling accent sparkles */}
         {showSparkles && (
           <>
             <svg
-              className="w-5 h-5 text-amber-400 absolute top-2 left-3 animate-pulse"
+              className="w-5 h-5 text-accent absolute top-2 left-3 animate-pulse"
               style={{ animationDuration: "2.2s" }}
               viewBox="0 0 24 24"
               fill="currentColor"
@@ -33,7 +33,7 @@ export default function SectionSketch({
               <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
             </svg>
             <svg
-              className="w-3.5 h-3.5 text-amber-300 absolute top-6 right-4 animate-pulse"
+              className="w-3.5 h-3.5 text-accent absolute top-6 right-4 animate-pulse"
               style={{ animationDuration: "1.8s", animationDelay: "0.7s" }}
               viewBox="0 0 24 24"
               fill="currentColor"
@@ -45,7 +45,7 @@ export default function SectionSketch({
       </div>
 
       {caption && (
-        <p className="mt-3 text-[11px] leading-relaxed text-[#aaa9b2]/80 font-light">
+        <p className="mt-3 text-[11px] leading-relaxed text-muted/80 font-light">
           {caption}
         </p>
       )}
