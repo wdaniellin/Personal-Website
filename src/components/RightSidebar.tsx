@@ -10,7 +10,7 @@ export default function RightSidebar() {
         <section className="flex justify-center">
           <div>
             <SectionSketch
-              src="/websiteAvatar.png"
+              src="/images/websiteAvatar.png"
               alt="Portrait of Daniel Lin"
               showSparkles
             />

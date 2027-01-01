@@ -10,63 +10,149 @@ import CenterContent from "@/components/CenterContent";
 import DetailModal from "@/components/DetailModal";
 import WaveHeader from "@/components/waveHeader";
 
+const chalkDividerImages = [
+  "/images/underline-1.png",
+  "/images/underline-2.png",
+  "/images/underline-3.png",
+] as const;
+
+const chalkFrameImages = [
+  "/images/frame-1.png",
+  "/images/frame-2.png",
+  "/images/frame-3.png",
+] as const;
+
 export default function Home() {
   const [selectedItem, setSelectedItem] = useState<
     ExperienceItem | ProjectItem | null
   >(null);
 
-  const experienceItems = experience.map((item) => (
-    <button
-      key={item.slug}
-      type="button"
-      onClick={() => setSelectedItem(item)}
-      className="group w-full cursor-pointer rounded-md px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
-    >
+  const experienceItems = experience.map((item, index) => {
+    const rowContent = (
       <span className="flex items-center gap-3">
-        {item.image && (
-          <Image
-            src={item.image}
+        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--color-surface)]/40">
+          {item.image ? (
+            <Image
+              src={item.image}
+              alt=""
+              width={48}
+              height={48}
+              className="h-full w-full object-contain p-1"
+            />
+          ) : (
+            <span className="text-sm font-semibold text-highlight">
+              {item.title
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((word) => word.charAt(0))
+                .join("")
+                .toUpperCase()}
+            </span>
+          )}
+          <img
+            src={chalkFrameImages[index % chalkFrameImages.length]}
             alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 rounded-md border border-ink/10 bg-surface object-contain p-1"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-fill opacity-75 pointer-events-none select-none"
           />
-        )}
+        </span>
         <span className="min-w-0 flex-1">
-          <span className="flex items-baseline justify-between gap-4">
-            <span className="text-ink">
-              {item.role ? `${item.role} · ` : null}
-              <span className="text-highlight transition-colors group-hover:text-accent">
+          <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span className="min-w-0">
+              {item.role && (
+                <span className="block text-ink">{item.role}</span>
+              )}
+              <span className="block text-sm text-highlight transition-colors group-hover/experience-row:text-accent">
                 {item.title}
               </span>
             </span>
-            <span className="shrink-0 text-[13px] uppercase tracking-wider text-muted">
+            <span className="self-end text-right text-[13px] tracking-wider text-muted sm:self-center sm:shrink-0">
               {item.date}
             </span>
           </span>
-          <span className="mt-1 block text-muted">{item.summary}</span>
         </span>
       </span>
-    </button>
-  ));
+    );
+    const rowClassName =
+      "group/experience-row -mx-3 block w-full cursor-pointer rounded-md px-3 py-3.5 text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50";
 
-  const projectItems = projects.map((item) => (
-    <button
-      key={item.slug}
-      type="button"
-      onClick={() => setSelectedItem(item)}
-      className="group w-full cursor-pointer rounded-md px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
-    >
-      <span className="flex items-baseline justify-between gap-4">
-        <span className="text-highlight transition-colors group-hover:text-accent">
-          {item.title}
+    return (
+      <div key={item.slug}>
+        {item.link ? (
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noreferrer"
+            className={rowClassName}
+          >
+            {rowContent}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setSelectedItem(item)}
+            className={rowClassName}
+          >
+            {rowContent}
+          </button>
+        )}
+        {index < experience.length - 1 && (
+          <img
+            src={chalkDividerImages[index % chalkDividerImages.length]}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-3 object-fill opacity-70 pointer-events-none select-none"
+          />
+        )}
+      </div>
+    );
+  });
+
+  const projectItems = projects.map((item, index) => (
+    <div key={item.slug}>
+      <button
+        type="button"
+        onClick={() => setSelectedItem(item)}
+        className="group/project-row -mx-3 w-full cursor-pointer rounded-md px-3 py-3.5 text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
+      >
+        <span className="flex items-center gap-3">
+          <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--color-surface)]/40">
+            <span className="text-sm font-semibold text-highlight">
+              {item.title
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((word) => word.charAt(0))
+                .join("")
+                .toUpperCase()}
+            </span>
+            <img
+              src={chalkFrameImages[index % chalkFrameImages.length]}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-fill opacity-75 pointer-events-none select-none"
+            />
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span className="min-w-0 text-highlight transition-colors group-hover/project-row:text-accent">
+              {item.title}
+            </span>
+            <span className="self-end text-right text-[13px] tracking-wider text-muted sm:self-center sm:shrink-0">
+              {item.date}
+            </span>
+          </span>
         </span>
-        <span className="shrink-0 text-[13px] uppercase tracking-wider text-muted">
-          {item.date}
-        </span>
-      </span>
-      <span className="mt-1 block text-muted">{item.summary}</span>
-    </button>
+      </button>
+      {index < projects.length - 1 && (
+        <img
+          src={chalkDividerImages[index % chalkDividerImages.length]}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-3 object-fill opacity-70 pointer-events-none select-none"
+        />
+      )}
+    </div>
   ));
 
   return (

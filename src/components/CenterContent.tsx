@@ -38,9 +38,17 @@ export default function CenterContent({
         >
           <div className="max-w-[600px] space-y-7">
             <div className="space-y-0 text-[15px] leading-relaxed lg:text-[16px]">
-              <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
-                About me
-              </h2>
+              <div className="inline-flex flex-col">
+                <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
+                  About me
+                </h2>
+                <img
+                  src="/images/underline-1.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"
+                />
+              </div>
               <p className="text-muted">
                 Heya! I’m a student studying Mechatronics and AI Systems Engineering at Western University.
         
@@ -51,11 +59,19 @@ export default function CenterContent({
             </div>
 
             <article className="group relative pt-5 text-[15px] leading-relaxed lg:text-[16px]">
-              <SketchDivider />
+            
               <div className="mb-0 flex items-baseline justify-between gap-4">
-                <h3 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
-                  Experience
-                </h3>
+                <div className="inline-flex flex-col">
+                  <h3 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
+                    Experience
+                  </h3>
+                  <img
+                    src="/images/underline-2.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"
+                  />
+                </div>
               </div>
               <div className="space-y-1">{experienceItems}</div>
             </article>
@@ -67,9 +83,17 @@ export default function CenterContent({
           className="scroll-mt-24 max-w-[600px]"
         >
           <div className="max-w-[600px] text-[15px] leading-relaxed lg:text-[16px]">
-            <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
-              Projects
-            </h2>
+            <div className="inline-flex flex-col">
+              <h2 className="font-[family-name:var(--font-handwriting)] text-[28px] font-medium text-ink lg:text-[32px]">
+                Projects
+              </h2>
+              <img
+                src="/images/underline-3.png"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"
+              />
+            </div>
             <div className="mt-1 space-y-1">{projectItems}</div>
           </div>
         </section>
