@@ -43,7 +43,7 @@ export default function CenterContent({
                   About me
                 </h2>
                 <img
-                  src="/images/underline-1.png"
+                  src="/images/styling/underline-1.png"
                   alt=""
                   aria-hidden="true"
                   className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"
@@ -66,7 +66,7 @@ export default function CenterContent({
                     Experience
                   </h3>
                   <img
-                    src="/images/underline-2.png"
+                    src="/images/styling/underline-2.png"
                     alt=""
                     aria-hidden="true"
                     className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"
@@ -74,6 +74,22 @@ export default function CenterContent({
                 </div>
               </div>
               <div className="space-y-1">{experienceItems}</div>
+              <section aria-labelledby="design-teams-heading" className="mt-7">
+                <div className="inline-flex flex-col">
+                  <h4
+                    id="design-teams-heading"
+                    className="font-[family-name:var(--font-handwriting)] text-[24px] font-medium text-ink lg:text-[28px]"
+                  >
+                    Design Teams
+                  </h4>
+                  <img
+                    src="/images/styling/underline-2.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"
+                  />
+                </div>
+              </section>
             </article>
           </div>
         </section>
@@ -88,7 +104,7 @@ export default function CenterContent({
                 Projects
               </h2>
               <img
-                src="/images/underline-3.png"
+                src="/images/styling/underline-3.png"
                 alt=""
                 aria-hidden="true"
                 className="w-full h-3.5 object-fill -mt-1 opacity-100 brightness-125 pointer-events-none select-none"

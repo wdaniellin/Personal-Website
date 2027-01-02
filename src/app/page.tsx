@@ -11,15 +11,15 @@ import DetailModal from "@/components/DetailModal";
 import WaveHeader from "@/components/waveHeader";
 
 const chalkDividerImages = [
-  "/images/underline-1.png",
-  "/images/underline-2.png",
-  "/images/underline-3.png",
+  "/images/styling/underline-1.png",
+  "/images/styling/underline-2.png",
+  "/images/styling/underline-3.png",
 ] as const;
 
 const chalkFrameImages = [
-  "/images/frame-1.png",
-  "/images/frame-2.png",
-  "/images/frame-3.png",
+  "/images/frames/frame-1.png",
+  "/images/frames/frame-2.png",
+  "/images/frames/frame-3.png",
 ] as const;
 
 export default function Home() {
@@ -28,16 +28,19 @@ export default function Home() {
   >(null);
 
   const experienceItems = experience.map((item, index) => {
+    const hasFilledFrame = item.slug === "genexis-design-qa";
     const rowContent = (
       <span className="flex items-center gap-3">
-        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--color-surface)]/40">
+        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--color-surface)]/40 transition-transform duration-300 group-hover/experience-row:-rotate-[3deg] group-focus-visible/experience-row:-rotate-[3deg]">
           {item.image ? (
             <Image
               src={item.image}
               alt=""
               width={48}
               height={48}
-              className="h-full w-full object-contain p-1"
+              className={`h-full w-full object-contain p-2 ${
+                hasFilledFrame ? "relative z-10" : "relative z-0"
+              }`}
             />
           ) : (
             <span className="text-sm font-semibold text-highlight">
@@ -51,10 +54,16 @@ export default function Home() {
             </span>
           )}
           <img
-            src={chalkFrameImages[index % chalkFrameImages.length]}
+            src={
+              hasFilledFrame
+                ? "/images/frames/frame-1-veryfilled.png"
+                : chalkFrameImages[index % chalkFrameImages.length]
+            }
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-fill opacity-75 pointer-events-none select-none"
+            className={`absolute inset-0 ${
+              hasFilledFrame ? "z-0" : "z-10"
+            } w-full h-full object-fill opacity-100 pointer-events-none select-none`}
           />
         </span>
         <span className="min-w-0 flex-1">
@@ -111,27 +120,48 @@ export default function Home() {
 
   const projectItems = projects.map((item, index) => (
     <div key={item.slug}>
-      <button
-        type="button"
-        onClick={() => setSelectedItem(item)}
-        className="group/project-row -mx-3 w-full cursor-pointer rounded-md px-3 py-3.5 text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
+      <div
+        tabIndex={0}
+        className="group/project-row -mx-3 w-full cursor-default rounded-md px-3 py-3.5 text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
       >
         <span className="flex items-center gap-3">
-          <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--color-surface)]/40">
-            <span className="text-sm font-semibold text-highlight">
-              {item.title
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((word) => word.charAt(0))
-                .join("")
-                .toUpperCase()}
-            </span>
+          <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--color-surface)]/40 transition-transform duration-300 group-hover/project-row:-rotate-[3deg] group-focus-visible/project-row:-rotate-[3deg]">
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt=""
+                width={48}
+                height={48}
+                className={`relative z-10 ${
+                  item.slug === "custom-petg-betaflight-fpv-racing-drone"
+                    ? "h-[72px] w-[72px] shrink-0 object-contain"
+                    : "h-full w-full object-contain p-1"
+                }`}
+              />
+            ) : (
+              <span className="text-sm font-semibold text-highlight">
+                {item.title
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((word) => word.charAt(0))
+                  .join("")
+                  .toUpperCase()}
+              </span>
+            )}
             <img
-              src={chalkFrameImages[index % chalkFrameImages.length]}
+              src={
+                item.slug === "custom-petg-betaflight-fpv-racing-drone"
+                    ? "/images/frames/frame-1-veryfilled.png"
+                  : chalkFrameImages[index % chalkFrameImages.length]
+              }
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-fill opacity-75 pointer-events-none select-none"
+              className={`absolute inset-0 ${
+                item.slug === "custom-petg-betaflight-fpv-racing-drone"
+                  ? "z-0 opacity-100"
+                  : "z-10 opacity-75"
+              } w-full h-full object-fill pointer-events-none select-none`}
             />
           </span>
           <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -143,7 +173,7 @@ export default function Home() {
             </span>
           </span>
         </span>
-      </button>
+      </div>
       {index < projects.length - 1 && (
         <img
           src={chalkDividerImages[index % chalkDividerImages.length]}

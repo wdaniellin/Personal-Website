@@ -2,7 +2,7 @@ export interface ExperienceItem {
   slug: string;
   title: string;
   role?: string;
-  image?: string; // Public asset path, e.g. "/images/experience/company.png"
+  image?: string; // Public asset path, e.g. "/images/icons/company.png"
   date: string;
   summary: string;
   details: string[];
@@ -57,7 +57,8 @@ export const experience: ExperienceItem[] = [
     slug: "genexis-design-qa",
     title: "Genexis Design",
     role: "QA Tester",
-    date: "Sep '23 – Jan '24",
+    image: "/images/icons/genexisDesignColoured.png",
+    date: "Fall '23",
     link: "https://www.genexissystems.com/",
     summary: "QA co-op experience at Genexis Design.",
     details: ["Quality assurance co-op at Genexis Design."],

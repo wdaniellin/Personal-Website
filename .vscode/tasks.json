@@ -1,0 +1,40 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Organize portfolio image assets",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$ErrorActionPreference = 'Stop'; $root = Join-Path (Get-Location) 'public\\images'; $moves = @(@{ Source = 'dronetransparent.png'; Target = 'projects\\dronetransparent.png' }, @{ Source = 'genexisDesignChalk.webp'; Target = 'experience\\genexisDesignChalk.webp' }, @{ Source = 'genexisDesignColoured.png'; Target = 'experience\\genexisDesignColoured.png' }, @{ Source = 'frame-1.png'; Target = 'frames\\frame-1.png' }, @{ Source = 'frame-1-filled.png'; Target = 'frames\\frame-1-filled.png' }, @{ Source = 'frame-1-veryfilled.png'; Target = 'frames\\frame-1-veryfilled.png' }, @{ Source = 'frame-2.png'; Target = 'frames\\frame-2.png' }, @{ Source = 'frame-3.png'; Target = 'frames\\frame-3.png' }, @{ Source = 'underline-1.png'; Target = 'underlines\\underline-1.png' }, @{ Source = 'underline-2.png'; Target = 'underlines\\underline-2.png' }, @{ Source = 'underline-3.png'; Target = 'underlines\\underline-3.png' }, @{ Source = 'websiteAvatar.png'; Target = 'illustrations\\websiteAvatar.png' }); foreach ($folder in @('experience', 'projects', 'frames', 'underlines', 'illustrations')) { New-Item -ItemType Directory -Path (Join-Path $root $folder) -Force | Out-Null }; foreach ($move in $moves) { $source = Join-Path $root $move.Source; $destination = Join-Path $root $move.Target; if (-not (Test-Path -LiteralPath $source)) { throw \"Missing source asset: $source\" }; if (Test-Path -LiteralPath $destination) { throw \"Destination already exists: $destination\" } }; foreach ($move in $moves) { Move-Item -LiteralPath (Join-Path $root $move.Source) -Destination (Join-Path $root $move.Target) }; Get-ChildItem -LiteralPath $root -Recurse -File | Select-Object -ExpandProperty FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Organize image folders",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"if exist public\\images\\experience\\genexisDesignColoured.png exit /b 1 && if exist public\\images\\experience\\genexisDesignChalk.webp exit /b 1 && if exist public\\images\\projects\\dronetransparent.png exit /b 1 && if exist public\\images\\underlines\\underline-1.png exit /b 1 && if exist public\\images\\underlines\\underline-2.png exit /b 1 && if exist public\\images\\underlines\\underline-3.png exit /b 1 && if exist public\\images\\illustrations\\websiteAvatar.png exit /b 1 && if exist public\\images\\frames\\frame-1.png exit /b 1 && if exist public\\images\\frames\\frame-1-filled.png exit /b 1 && if exist public\\images\\frames\\frame-1-veryfilled.png exit /b 1 && if exist public\\images\\frames\\frame-2.png exit /b 1 && if exist public\\images\\frames\\frame-3.png exit /b 1 && if not exist public\\images\\experience mkdir public\\images\\experience && if not exist public\\images\\projects mkdir public\\images\\projects && if not exist public\\images\\underlines mkdir public\\images\\underlines && if not exist public\\images\\illustrations mkdir public\\images\\illustrations && move /Y public\\images\\dronetransparent.png public\\images\\projects\\dronetransparent.png && move /Y public\\images\\genexisDesignChalk.webp public\\images\\experience\\genexisDesignChalk.webp && move /Y public\\images\\genexisDesignColoured.png public\\images\\experience\\genexisDesignColoured.png && move /Y public\\images\\frame-1.png public\\images\\frames\\frame-1.png && move /Y public\\images\\frame-1-filled.png public\\images\\frames\\frame-1-filled.png && move /Y public\\images\\frame-1-veryfilled.png public\\images\\frames\\frame-1-veryfilled.png && move /Y public\\images\\frame-2.png public\\images\\frames\\frame-2.png && move /Y public\\images\\frame-3.png public\\images\\frames\\frame-3.png && move /Y public\\images\\underline-1.png public\\images\\underlines\\underline-1.png && move /Y public\\images\\underline-2.png public\\images\\underlines\\underline-2.png && move /Y public\\images\\underline-3.png public\\images\\underlines\\underline-3.png && move /Y public\\images\\websiteAvatar.png public\\images\\illustrations\\websiteAvatar.png"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Organize image folders (validated)",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$ErrorActionPreference = \"Stop\"; $root = Join-Path (Get-Location) \"public\\images\"; $moves = @(@{ Source = \"dronetransparent.png\"; Target = \"projects\\dronetransparent.png\" }, @{ Source = \"genexisDesignChalk.webp\"; Target = \"experience\\genexisDesignChalk.webp\" }, @{ Source = \"genexisDesignColoured.png\"; Target = \"experience\\genexisDesignColoured.png\" }, @{ Source = \"frame-1.png\"; Target = \"frames\\frame-1.png\" }, @{ Source = \"frame-1-filled.png\"; Target = \"frames\\frame-1-filled.png\" }, @{ Source = \"frame-1-veryfilled.png\"; Target = \"frames\\frame-1-veryfilled.png\" }, @{ Source = \"frame-2.png\"; Target = \"frames\\frame-2.png\" }, @{ Source = \"frame-3.png\"; Target = \"frames\\frame-3.png\" }, @{ Source = \"underline-1.png\"; Target = \"underlines\\underline-1.png\" }, @{ Source = \"underline-2.png\"; Target = \"underlines\\underline-2.png\" }, @{ Source = \"underline-3.png\"; Target = \"underlines\\underline-3.png\" }, @{ Source = \"websiteAvatar.png\"; Target = \"illustrations\\websiteAvatar.png\" }); foreach ($folder in @(\"experience\", \"projects\", \"frames\", \"underlines\", \"illustrations\")) { New-Item -ItemType Directory -Path (Join-Path $root $folder) -Force | Out-Null }; foreach ($move in $moves) { $source = Join-Path $root $move.Source; $destination = Join-Path $root $move.Target; if (-not (Test-Path -LiteralPath $source)) { throw \"Missing source asset: $source\" }; if (Test-Path -LiteralPath $destination) { throw \"Destination already exists: $destination\" } }; foreach ($move in $moves) { Move-Item -LiteralPath (Join-Path $root $move.Source) -Destination (Join-Path $root $move.Target) }; Get-ChildItem -LiteralPath $root -Recurse -File | Select-Object -ExpandProperty FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
